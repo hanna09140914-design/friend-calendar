@@ -54,5 +54,26 @@
   document.querySelectorAll('.mode-tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.mode-tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById('quickMode').classList.toggle('hidden',btn.dataset.mode!=='quick');document.getElementById('advancedMode').classList.toggle('hidden',btn.dataset.mode!=='advanced')}));
   document.getElementById('zodiacSubmit').addEventListener('click',showZodiac);
 </script>
+<script>
+  const unifiedTimeHours={zi:0,chou:2,yin:4,mao:6,chen:8,si:10,wu:12,wei:14,shen:16,you:18,xu:20,hai:22};
+  const unifiedPlaceZones={'香港':8,'澳門':8,'廣東':8,'台灣':8,'其他地區':8};
+  function showUnifiedZodiac(){
+    const birthday=document.getElementById('birthday').value;
+    if(!birthday)return;
+    const timeKey=document.getElementById('birthtime').value;
+    const place=document.getElementById('place').value;
+    const hour=unifiedTimeHours[timeKey]??12;
+    const chart=approxChart(birthday,`${String(hour).padStart(2,'0')}:00`,String(unifiedPlaceZones[place]??8));
+    const period='day';
+    const box=document.getElementById('zodiacResults');
+    box.innerHTML='<div class="zodiac-empty">✨ 已讀取上方統一資料，以下星座運程同個人命理使用同一份出生資料。</div>'+zodiacReport(chart.rising,period,chart);
+    box.classList.remove('hidden');
+    const copy=document.getElementById('copyZodiac');
+    if(copy)copy.addEventListener('click',()=>{const text=box.innerText.replace('複製結果／分享俾朋友','').trim();if(navigator.share)navigator.share({title:'星座運程查詢',text});else navigator.clipboard?.writeText(text).then(()=>alert('結果已複製，可以分享俾朋友。'))},{once:true});
+  }
+  const unifiedSubmit=document.querySelector('#fortuneForm button[type="submit"]');
+  if(unifiedSubmit){unifiedSubmit.textContent='🔮 同時查看個人命理＋星座運程';const hint=unifiedSubmit.parentElement.querySelector('.hint');if(hint)hint.textContent='一次輸入，兩份結果一齊出現；資料只在本機計算。';}
+  document.getElementById('fortuneForm').addEventListener('submit',()=>setTimeout(showUnifiedZodiac,0));
+</script>
 </body></html>
 
