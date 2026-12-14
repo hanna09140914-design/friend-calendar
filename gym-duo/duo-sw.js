@@ -1,0 +1,1 @@
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.mode==='navigate'&&u.href.startsWith(self.registration.scope))e.respondWith(fetch(e.request).catch(()=>new Response('<meta charset=utf-8><p>暫時未能連線，請連上網絡再重新整理。</p>',{headers:{'Content-Type':'text/html;charset=utf-8'}})))})
