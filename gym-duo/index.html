@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-HK"><head><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="apple-touch-icon" sizes="180x180" href="./touch-180.png"><link rel="icon" type="image/png" sizes="192x192" href="./duo-v2-192.png"><link rel="manifest" href="./manifest-v2.json"><meta name="theme-color" content="#20392c"><meta name="apple-mobile-web-app-title" content="今日操咗未？"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="512x512" href="./duo-v2-512.png"><meta name="mobile-web-app-capable" content="yes"><title>今日操咗未？</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:800px;background:#f7f5ed;color:#212820;font:16px/1.6 system-ui,sans-serif;padding:18px 15px 100px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:6px}h1,h2,h3,p{margin:6px 0}h1{font-size:21px}h2{font-size:22px}small,summary{font-size:14px;color:#546357}button,select,input{font:inherit;color:inherit;border:none;border-radius:13px;background:#eeefe6;padding:10px;max-width:100%;min-width:0;cursor:pointer}button:active{transform:scale(.97)}.on,nav .on{background:#24392c;color:white}article,section{background:white;padding:18px;border-radius:22px;margin:13px 0;border:1px solid #e7e6dd}section{background:#20392c;color:#fffced;position:relative;overflow:hidden;border:0}section svg{position:absolute;right:0;bottom:0;width:49%;max-width:240px}strong{font-size:52px;line-height:1.3;color:#e1fc90}b{font-weight:750}nav{position:fixed;bottom:0;left:0;right:0;background:white;padding:10px 10px max(12px,env(safe-area-inset-bottom));max-width:800px;margin:auto;box-shadow:0 -4px 18px #273d2510}nav button,.row button{flex:1;padding:10px 4px}nav button{background:white}label{display:block;margin:9px 0}input[type=checkbox]{width:20px;height:20px;vertical-align:middle;accent-color:#355931}input[type=number]{width:90px}.lime{background:#dcf78a}.orange{background:#ffab71}summary{cursor:pointer;padding:7px 0}progress{width:100%;accent-color:#385d3b}a{color:#386347}#clock{position:sticky;top:5px;background:#ffb073;text-align:center;border-radius:14px;z-index:2}small{display:block}details p{font-size:15px}select{width:100%}header button{font-size:14px}#date{width:155px}button{font-weight:650}hr{border:0;border-top:1px solid #eee}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo article{padding:13px;margin-bottom:0}.peach{background:#ffcfac}.duo button{width:100%;background:#233a2d;color:white;font-size:14px}.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:9px 0}.wk button{font-size:13px;padding:7px 0}#profiles{position:sticky;top:0;background:#f7f5ed;padding:6px 0;z-index:3}#clock{top:60px}section{min-height:155px}section svg{width:41%;max-width:187px}</style></head><body>
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo article{padding:13px;margin-bottom:0}.peach{background:#ffcfac}.duo button{width:100%;background:#233a2d;color:white;font-size:14px}.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:9px 0}.wk button{font-size:13px;padding:7px 0}#profiles{position:sticky;top:0;background:#f7f5ed;padding:6px 0;z-index:3}#clock{top:60px}section{min-height:155px}section svg{width:41%;max-width:187px}.tip{background:#e6f3d7;padding:12px;border-radius:14px;margin:10px 0;font-size:15px;font-weight:600}select{margin:6px 0}</style></head><body>
 <div id="setup" hidden style="background:white;padding:12px;border-radius:18px;margin-bottom:12px"><div class="row"><img width="62" height="62" style="border-radius:15px" src="./duo-v2-192.png" alt="雙人圖示"><b>今日操咗未？</b><button id="installDuo" class="lime" hidden>安裝</button></div><small id="helpDuo">Android 用 Chrome 右上角 ⋮ → 加到主畫面 → 安裝。見到灰色 G 就先取消，等圖示載入。安裝選項由瀏覽器提供。</small></div>
 <script>
 const setupBox=document.getElementById('setup'),goBtn=document.getElementById('installDuo')
@@ -36,11 +36,93 @@ const ex=[
 
 function routine(i,x){return x.mode||(i&&(day==6||day==1)?'全身＋臀部':days[day])}
 function rounds(i,x){return x.len=='30 分鐘'?1:x.rounds?Number(x.rounds):x.plus||i?2:1}
-function tasks(m,n,x){return m.startsWith('全身')?['全身0',...Array.from({length:4},(_,i)=>Array.from({length:n},(_,j)=>'lift'+i+'-'+j)).flat(),...(m=='全身＋臀部'?Array.from({length:Math.min(n,2)},(_,j)=>(x.altHip?'bridge':'drive')+j):[]),'cool']:m=='休息'?['休息0']:['輕帶氧0','輕帶氧1','輕帶氧2']}
+function tasks(m,n,x){return m.startsWith('全身')?['全身0',...Array.from({length:4},(_,i)=>Array.from({length:n},(_,j)=>i==3&&legMode(x)=='向前伸腿'?'extend'+j:'lift'+i+'-'+j)).flat(),...extras(x,n).flatMap(id=>Array.from({length:Math.min(n,2)},(_,j)=>id+j)),...(m=='全身＋臀部'?Array.from({length:Math.min(n,2)},(_,j)=>(x.altHip?'bridge':'drive')+j):[]),'cool']:m=='休息'?['休息0']:['輕帶氧0','輕帶氧1','輕帶氧2']}
 
 function hipCard(n,loc){
 const alt=r.altHip,kind=alt?'bridge':'drive',cnt=Math.min(n,2)
-return '<article style="background:#fff1df"><small>臀部重點 · 熱身後先做</small><h3>'+(alt?'徒手臀橋 · Glute Bridge':'臀推機 · Glute Drive')+'</h3>'+box('altHip','轉用徒手臀橋')+'<p>'+(alt?'仰臥屈膝，雙腳平放，收緊腹部，腳掌推地，夾臀抬高至肩、髖、膝成一直線，慢慢落。':'先請職員示範固定帶同安全扣。上背貼墊，腳掌放穩，先確認空機阻力合適。收腹，腳掌推地，伸髖至軀幹同大腿成一直線，夾臀停一秒，控制落返。')+'</p><small>唔好拗腰頂高。保留 2–3 下餘力，有痛就停。機款只供認機，分店未必有。</small>'+Array.from({length:cnt},(_,j)=>box(kind+j,'第 '+(j+1)+' 組 · '+(alt?'12–15':'8–12')+' 下')+(alt?'':num(loc+'hipW'+j,'外加總重量 kg'))+num(kind+'rep'+j,'實做次數')).join('')+'<div class=row><button onclick="rest(120)">休息 120 秒</button><a target=_blank rel=noopener href="'+(alt?'https://www.acefitness.org/resources/everyone/exercise-library/49/glute-bridge/':'https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/hammer-strength-plate-loaded-glute-drive')+'">睇示範相 ↗</a></div></article>'
+return '<article style="background:#fff1df"><small>臀部重點 · 熱身後先做</small><h3>'+(alt?'徒手臀橋 · Glute Bridge':'臀推機 · Glute Drive')+'</h3>'+box('altHip','轉用徒手臀橋')+'<p>'+(alt?'仰臥屈膝，雙腳平放，收緊腹部，腳掌推地，夾臀抬高至肩、髖、膝成一直線，慢慢落。':'先請職員示範固定帶同安全扣。上背貼墊，腳掌放穩，先確認空機阻力合適。收腹，腳掌推地，伸髖至軀幹同大腿成一直線，夾臀停一秒，控制落返。')+'</p><small>唔好拗腰頂高。保留 2–3 下餘力，有痛就停。機款只供認機，分店未必有。</small>'+(alt?'':coach('drive',cnt))+Array.from({length:cnt},(_,j)=>box(kind+j,'第 '+(j+1)+' 組 · '+(alt?'12–15':'8–12')+' 下')+(alt?'':num(loc+'hipW'+j,'外加總重量 kg'))+num(kind+'rep'+j,'實做次數')).join('')+(alt?'':feel('drive',cnt))+'<div class=row><button onclick="rest(120)">休息 120 秒</button><a target=_blank rel=noopener href="'+(alt?'https://www.acefitness.org/resources/everyone/exercise-library/49/glute-bridge/':'https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/hammer-strength-plate-loaded-glute-drive')+'">睇示範相 ↗</a></div></article>'
+}
+const moves={
+curl:['坐姿啞鈴彎舉','二頭肌 · 上臂前側','坐穩，手心向前，手肘貼近身體。前臂屈起，再慢慢落。唔好借腰擺。',1,2],
+side:['啞鈴側平舉','三角肌中束 · 肩膊兩側','雙手微微向前，手肘微曲，拇指略向上。抬至肩高以下，唔好聳肩，慢慢放低。',0.5,1],
+fly:['① 紅機 · 夾胸','胸大肌 · 胸前','只適用於坐低背貼墊、雙手向前夾嘅機。手柄調到胸口高度，手肘微曲，合攏再慢慢打開，唔好過度向後拉。'],
+rear:['① 紅機 · 反向飛鳥','後肩、上背','只適用於面向胸墊嘅反向飛鳥設定。手肘微曲，向兩旁打開至上臂接近身體兩側，唔好聳肩。'],
+kick:['② 企姿後踢','臀大肌 · 每邊各做','只限確認係後踢機。扶穩，保持骨盆水平，小幅向後伸髖，唔好拗腰。先由職員示範調校。'],
+abd:['② 企姿髖外展','臀中肌、臀小肌 · 臀側','只限確認係外展機。扶穩，保持骨盆水平，雙腿向外推，慢慢收回，唔好靠慣性。'],
+extend:['③ 坐姿伸腿','股四頭肌 · 大腿前側','只限確認係伸腿機。膝對準轉軸，墊放小腿前方近腳踝，抬起至接近伸直，再慢慢落。']
+}
+function drawing(id){
+let curl=id=='curl'
+function frame(cx,end){
+let a=curl?(end?'M-16 40L-19 66L-28 42':'M-16 40L-19 66L-23 91'):(end?'M-16 40L-41 46L-65 45':'M-16 40L-23 64L-29 89')
+let x=curl?(end?-28:-23):(end?-65:-29),y=curl?(end?42:91):(end?45:89)
+let arm='<path d="'+a+'" stroke="#ba6643" stroke-width="8"/><g transform="translate('+x+' '+y+')" stroke="#213829"><path d="M-7 0H7" stroke-width="4"/><path d="M-7 -5V5M7 -5V5" stroke-width="6"/></g>'
+return '<g transform="translate('+cx+' 4)" fill="none" stroke-linecap="round">'+(curl?'<path d="M-23 95H23M0 95V142" stroke="#84978c" stroke-width="6"/>':'')+'<path d="'+(curl?'M-9 85L-17 100V139M9 85L17 100V139':'M-9 85L-13 139M9 85L13 139')+'" stroke="#233a2b" stroke-width="13"/><circle cy="18" r="14" fill="#ffc69c"/><path d="M-14 16Q-15 -5 5 4Q15 6 14 17L2 10Z" fill="#382e29"/><path d="M-16 41Q0 33 16 41L12 84H-12Z" stroke="#436a59" stroke-width="9" fill="#436a59"/>'+arm+'<g transform="scale(-1 1)">'+arm+'</g><text text-anchor="middle" y="164" fill="#213829" font-size="13">'+(end?'抬起':'起步')+'</text></g>'}
+return '<svg role="img" aria-label="'+moves[id][0]+'起步同抬起姿勢" viewBox="0 0 340 178" style="width:100%;background:#fff4de;border-radius:16px">'+frame(82,false)+frame(258,true)+'<path fill="#ed8241" d="M157 81h16v-6l10 9-10 9v-6h-16z"/></svg>'
+}
+function venue(x,date){return x.loc||([0,6].includes(new Date(date).getUTCDay())?'健身室 B':'健身室 A')}
+function params(id,x,date){
+let l=venue(x,date),db=id=='curl'||id=='side',u=db||id=='drive'?'kg':x['unit'+l]||'kg'
+return {l,u,db,check:j=>typeof id=='number'?'lift'+id+'-'+j:id+j,w:j=>typeof id=='number'?l+id+'w'+j:id=='drive'?l+'hipW'+j:id+'W'+j,reps:j=>typeof id=='number'?l+id+'rep'+j:id+'rep'+j}
+}
+const ratings=['未評估','輕鬆 · 仲有至少 3 下','適中 · 仲有 2 下','太重或動作走樣','有痛 · 停止']
+function historyFor(id){
+let list=[],now=params(id,r,d.value)
+for(let date of Object.keys(data).sort().reverse()){
+if(date>=d.value||date>today)continue
+let x=data[date],p=params(id,x,date),rate=x['feel'+id],n=x['planned'+id]||rounds(who,x),rows=[]
+if(!now.db&&now.l!=p.l)continue
+for(let j=0;j<n;j++)if(x[p.check(j)]||x[p.reps(j)])rows.push([x[p.w(j)],+x[p.reps(j)],!!x[p.check(j)]])
+if(!rows.length&&(!rate||rate==ratings[0]))continue
+let ok=rows.length==n&&rows.every(([w,b,c])=>w!==''&&+w>=0&&Number.isInteger(b)&&b>0&&c)&&new Set(rows.map(a=>+a[0])).size==1
+list.push({date,u:p.u,rate,rows,n,ok,w:+rows[0]?.[0],low:Math.min(...rows.map(a=>a[1]))})
+if(list.length==2)break
+}return list
+}
+function coach(id,n){
+let p=params(id,r,d.value),[a,b]=historyFor(id),f=r['feel'+id],hint=p.db?'啞鈴試重每手 '+moves[id][who+3]+' kg，先試 5 下。過重就減或徒手。':id=='drive'?'先確認空機阻力，唔加餅試做。':'首用由最輕可控檔試做。'
+let out=a?'上次 '+a.date.slice(5)+'　'+a.rows.map(([w,q])=>(w||'—')+' '+a.u+' × '+(q||'—')).join('、')+'<br>':''
+if(f==ratings[4]||r.ready=='有痛')hint='停止訓練。痛楚持續或反覆，先求醫評估。'
+else if(f==ratings[3])hint='停止呢組，下次減重或減次數。'
+else if(r.ready=='未恢復'||a&&(Date.parse(d.value)-Date.parse(a.date)<172800000))hint='先休息或輕鬆行。相同動作至少隔一日，恢復好先練。'
+else if(a){
+if(a.rate==ratings[4])hint='上次有痛，未釐清前暫停呢個動作。'
+else if(a.rate==ratings[3]||a.low<8)hint='減一格或用更輕重量，先試 8 下。'
+else if(r.ready!='已恢復')hint='先評估今日狀態，未確認恢復唔加量。';else if(!a.ok||a.u!=p.u||!ratings.slice(1,3).includes(a.rate)||a.n!=n||!a.w&&id!='drive')hint='紀錄未齊、組數或單位有變，今次唔加重。'+hint
+else if(a.low>=12&&a.rate==ratings[1]&&b?.ok&&b.w==a.w&&b.u==a.u&&b.n==n&&b.low>=12&&b.rate==ratings[1])hint='連續兩次輕鬆達標。已恢復先試比 '+a.w+' '+a.u+' 高嘅最小增幅，試 8 下。差距大就維持。'
+else hint='今次 '+(p.db?'每手 ':'')+a.w+' '+a.u+' × '+Math.min(12,a.low+(a.rate==ratings[1]?1:0))+' 下 × '+n+' 組。'+(a.low>=12?'先穩定完成，唔急加重。':'')
+}
+return '<div class="tip">'+out+hint+'</div>'
+}
+function feel(id,n){return '<small>最後一組感受（姿勢穩定、無痛先揀輕鬆）</small>'+choose('feel'+id,ratings,r['feel'+id]).replace('save(', "r[&quot;planned"+id+"&quot;]="+n+";save(")}
+function extraCard(id,n){
+let [name,area,guide]=moves[id],p=params(id,r,d.value)
+return '<article><small>'+area+'</small><h3>'+name+'</h3>'+(p.db?drawing(id):'')+'<p>'+guide+'</p>'+coach(id,n)+Array.from({length:n},(_,j)=>num(p.w(j),(p.db?'每手重量 ':'重量 ')+p.u)+num(p.reps(j),'實做次數')+box(p.check(j),'第 '+(j+1)+' 組 · 8–12 下')).join('')+feel(id,n)+'<button onclick="rest(90)">休息 90 秒</button></article>'
+}
+function extras(x,n){
+let a=[]
+if(x.red=='向前夾胸')a.push('fly')
+if(x.red=='向後打開')a.push('rear')
+if(x.black=='向後踢')a.push('kick')
+if(x.black=='向外推')a.push('abd')
+if(x.db!='略過'&&x.len!='30 分鐘')a.push(x.db=='側平舉'?'side':x.db=='彎舉'?'curl':day==4?'side':'curl')
+return a
+}
+function switches(){
+return '<article><h3>器械同啞鈴</h3><small>① 紅色雙臂機、② 黑色企姿機未確認用途。請職員核對名稱及動作後先選，未確認唔安排負重。</small>① 紅色雙臂機'+choose('red',['待確認','向前夾胸','向後打開'],r.red)+'② 黑色企姿機'+choose('black',['待確認','向後踢','向外推'],r.black)+'③ 腿部動作（伸腿同屈腿係兩個動作）'+choose('leg',['向前伸腿','向後屈腿'],legMode(r))+'<small>④ 坐姿推胸 · ⑤⑥ 跑步機。額外動作每次揀一項就夠，唔需要全部做。</small>'+(r.len=='30 分鐘'?'30 分鐘版略過啞鈴':choose('db',['按日輪換','彎舉','側平舉','略過'],r.db))+'<details><summary>加入本機認機相</summary><small>只存呢個瀏覽器，每部機揀一張。相片唔會上傳。</small>'+[1,2,3,4,5].map(i=>photo(i)).join('')+'</details></article>'
+}
+function legMode(x){return x.leg||((x['lift3-0']||x[venue(x,d.value)+'3rep0'])?'向後屈腿':'向前伸腿')}
+function photo(i){let key='picGym'+i,src='';try{src=localStorage.getItem(key)||''}catch{}
+return '<p>'+['','① 紅機','② 黑機','③ 伸腿','④ 推胸','⑤ 跑步機'][i]+'</p>'+(src.startsWith('data:image/jpeg;base64,')?'<img style="width:100%" src="'+src+'"><button onclick="localStorage.removeItem(&quot;'+key+'&quot;);render()">移除本機相片</button>':'<input type=file accept="image/*" onchange="addPic(this,'+i+')">')}
+async function addPic(el,i){let file=el.files[0];if(!file)return;try{let img=await createImageBitmap(file),s=Math.min(1,500/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=img.width*s;cv.height=img.height*s;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);localStorage.setItem('picGym'+i,cv.toDataURL('image/jpeg',.72));render();document.querySelector('main details').open=true}catch{alert('未能儲存，請用較細嘅 JPG。')}}
+function treadmill(){
+let dates=Object.keys(data).filter(x=>x<d.value&&data[x].walkTime>0).sort(),prev=data[dates.at(-1)],txt='平路慢行，以可以講完整句子為準。'
+if(prev)txt='上次 '+dates.at(-1)+' 行咗 '+prev.walkTime+' 分鐘。'+(prev.walkRate=='輕鬆'&&r.ready=='已恢復'&&+prev.walkTime<30&&r.walkRate!='太攰'?'同速度同坡度試 '+Math.min(30,+prev.walkTime+2)+' 分鐘，已包括熱身放鬆。':'維持或縮短，唔加速。')
+if(r.walkRate=='太攰'||r.ready=='未恢復')txt='今日縮短或休息。';if(r.ready=='有痛'||r.walkRate=='有痛'||prev?.walkRate=='有痛')txt='有痛先停，未釐清唔好加量。';return '<article><h3>⑤⑥ 跑步機 · 心肺、下肢</h3><small>夾好安全扣，望前自然擺臂，唔好掛住扶手。以下記全程，毋須額外加操。</small><div class=tip>'+txt+'</div>'+num('walkTime','總分鐘')+choose('speedUnit',['km/h','mph','未確認單位'],r.speedUnit||'未確認單位')+num('speed','面板速度')+num('incline','坡度讀數')+choose('walkRate',['未評估','輕鬆','適中','太攰','有痛'],r.walkRate)+'</article>'
+}
+function prep(){
+let last=data[new Date(Date.parse(d.value)-86400000).toISOString().slice(0,10)],warn=last&&Object.keys(last).some(k=>/^(lift|drive|bridge|extend|curl[0-9]|side[0-9]|fly|rear|kick|abd)/.test(k)&&last[k]===true)
+return (warn?'<article class=orange>上一日有練力量。今日先恢復，避免再練同一批肌肉，舒服先輕鬆行。</article>':'')+'<article><b>今日狀態 · '+people[who]+'</b>'+choose('ready',['未評估','已恢復','未恢復','有痛'],r.ready)+'<small>建議按同一人、同一動作最近紀錄計算。機械需同場同機同單位，換機請重新試重。每組填好重量同次數、打剔，再揀最後一組感受。</small><button onclick="d.value=new Date(Date.parse(today)-86400000).toISOString().slice(0,10);render()">補記昨日</button></article>'
 }
 function render(){
 if(!d.value)d.value=today
@@ -50,13 +132,14 @@ document.querySelector('nav').innerHTML=names.map((n,i)=>'<button class="'+(page
 let plan='<article><small>星期'+'日一二三四五六'[day]+'　／　'+loc+'</small><h2>'+mode+(full?'力量訓練':off?'日':'日')+'　'+done+' / '+total+'</h2><progress value="'+done+'" max="'+total+'"></progress>'
 let budget='<h3>餐費已記 $'+(+cost.toFixed(1))+' <small style="display:inline">／ $100</small></h3><progress max=100 value="'+cost+'"></progress><small>'+(cost>100?'超出 $'+(cost-100).toFixed(1)+'，下一餐照常食。':'仲有 $'+(100-cost).toFixed(1)+'，未填嘅餐費未計。')+'</small>'
 if(!page)main.innerHTML=plan+'<p>'+(off?'今日留返時間休息。':full?'做 4 個動作，每個 '+sets+' 組。':'同朋友一路行一路傾，唔使鬥快。')+'</p><div class=row><button class=lime onclick="tab(1)">睇安排 / 改期 →</button></div></article>'+(false?'':'<article>'+budget+'<p>記錄今日三餐</p><button onclick="tab(2)">揀餐同記低價錢 →</button></article>')+'<article><div class=row><b>飲水記錄</b><button onclick="save(\'water\',Math.max(0,(r.water||0)-1))">−</button>'+(r.water||0)*250+' ml<button onclick="save(\'water\',(r.water||0)+1)">＋</button></div><small>每次 250 ml</small>'+box('walk','今日有起身郁下，打斷久坐')+'</article>'
-if(page==1)main.innerHTML=plan+choose('loc',['健身室 A','健身室 B'],loc)+'<div class=row style="margin-top:8px">'+choose('mode',who?['全身＋臀部','全身','輕帶氧','休息']:['全身','輕帶氧','休息'],mode)+(!off?choose('len',['30 分鐘','45 分鐘','60 分鐘','90 分鐘'],r.len||(who?'60 分鐘':'45 分鐘')):'')+'</div><small>' +(who?'一、六加練臀部，四練全身。二可選輕鬆跑或游水。':'一、四全身力量，二、六輕帶氧。')+'可逐日調動，兩次力量訓練中間留休息日。時間係上限。</small></article>'+(off?'<article>'+box('休息0','今日休息，舒服先散步')+'</article>':'<article><b>通用訓練示例</b><small>按自己能力調整，有痛就停。首次使用請職員協助。</small></article><article>'+box(full?'全身0':mode+0,'熱身 · 平路慢行 5 分鐘')+(full?'<small>重量跟機身單位記錄。'+choose('unit'+loc,['kg','lb','格數'],r['unit'+loc])+'以下係建議機種，兩店未有完整機單。首次請職員示範及調座，最輕檔試做，保留 2–3 下餘力。痛就停。</small>'+(!short?'以下四部機每個動作組數'+choose('rounds',who?[1,2,3]:[1,2],sets):''):'')+'</article>'+(hip?hipCard(sets,loc):'')+(full?ex.map(([n,en,g,t,a],i)=>'<article><small>0'+(i+1)+'　/　'+g+'</small><h3>'+n+'</h3><b>'+en+'</b><p>'+t+'</p><small>冇機可改做'+a+'。唔熟就先跳過。</small>'+Array.from({length:sets},(_,j)=>'<p>'+(j?'第 '+(j+1)+' 組沿用第一組，姿勢開始走樣就減一格或停止。':'第一次用插銷機先揀最輕一格試 5 下。無痛、動作穩定先做正式組。做完仲有 2–3 下餘力就維持。')+'</p>'+num(loc+i+'w'+j,'第 '+(j+1)+' 組重量')+num(loc+i+'rep'+j,'實做次數')+box('lift'+i+'-'+j,'第 '+(j+1)+' 組　8–12 下')).join('')+'<div class=row><button onclick="rest(90)">休息 90 秒</button><a target=_blank rel=noopener href="https://www.lifefitness.com/'+(i==1?"en-gb":"en-us")+"/catalog/strength-training/selectorized/insignia-series-"+["seated-leg-press","row","chest-press","seated-leg-curl"][i]+'">原廠示範相 ↗</a></div></article>').join(''):'<article>'+box(mode+1,(who?'輕鬆跑步或游水 ':'跑步機平路行或健身單車 ')+(short?15:long?30:20)+' 分鐘')+'能夠講完整句子，攰就分段。</article>')+'<article>'+box(full?'cool':mode+2,'放鬆 · 慢行 5 分鐘')+'</article>')
+if(page==1)main.innerHTML=plan+choose('loc',['健身室 A','健身室 B'],loc)+'<div class=row style="margin-top:8px">'+choose('mode',who?['全身＋臀部','全身','輕帶氧','休息']:['全身','輕帶氧','休息'],mode)+(!off?choose('len',['30 分鐘','45 分鐘','60 分鐘','90 分鐘'],r.len||(who?'60 分鐘':'45 分鐘')):'')+'</div><small>' +(who?'一、六加練臀部，四練全身。二可選輕鬆跑或游水。':'一、四全身力量，二、六輕帶氧。')+'可逐日調動，兩次力量訓練中間留休息日。時間係上限。</small></article>'+(off?'<article>'+box('休息0','今日休息，舒服先散步')+'</article>':'<article><b>通用訓練示例</b><small>按自己能力調整，有痛就停。首次使用請職員協助。</small></article><article>'+box(full?'全身0':mode+0,'熱身 · 平路慢行 5 分鐘')+(full?'<small>重量跟機身單位記錄。'+choose('unit'+loc,['kg','lb','格數'],r['unit'+loc])+'以下係建議機種，兩店未有完整機單。首次請職員示範及調座，最輕檔試做，保留 2–3 下餘力。痛就停。</small>'+(!short?'以下四部機每個動作組數'+choose('rounds',who?[1,2,3]:[1,2],sets):''):'')+'</article>'+(full?switches():'')+(hip?hipCard(sets,loc):'')+(full?ex.map(([n,en,g,t,a],i)=>i==3&&legMode(r)=='向前伸腿'?extraCard('extend',sets):'<article><small>0'+(i+1)+'　/　'+g+'</small><h3>'+(i==2?'④ ':'')+n+'</h3><b>'+en+'</b><p>'+t+'</p><small>冇機可改做'+a+'。唔熟就先跳過。</small>'+coach(i,sets)+Array.from({length:sets},(_,j)=>'<p>'+(j?'第 '+(j+1)+' 組沿用第一組，姿勢開始走樣就減一格或停止。':'第一次用插銷機先揀最輕一格試 5 下。無痛、動作穩定先做正式組。做完仲有 2–3 下餘力就維持。')+'</p>'+num(loc+i+'w'+j,'第 '+(j+1)+' 組重量')+num(loc+i+'rep'+j,'實做次數')+box('lift'+i+'-'+j,'第 '+(j+1)+' 組　8–12 下')).join('')+feel(i,sets)+'<div class=row><button onclick="rest(90)">休息 90 秒</button><a target=_blank rel=noopener href="https://www.lifefitness.com/'+(i==1?"en-gb":"en-us")+"/catalog/strength-training/selectorized/insignia-series-"+["seated-leg-press","row","chest-press","seated-leg-curl"][i]+'">原廠示範相 ↗</a></div></article>').join('')+extras(r,sets).map(id=>extraCard(id,Math.min(sets,2))).join(''):'<article>'+box(mode+1,(who?'輕鬆跑步或游水 ':'跑步機平路行或健身單車 ')+(short?15:long?30:20)+' 分鐘')+'能夠講完整句子，攰就分段。</article>')+'<article>'+box(full?'cool':mode+2,'放鬆 · 慢行 5 分鐘')+'</article>'+treadmill())
 
 if(page==3)main.innerHTML='<article><h3>'+people[who]+' · 訓練日誌</h3>'+Object.keys(data).sort().reverse().filter(x=>data[x].trained).map(x=>'<p>'+x+'　完成 ✓</p>').join('')+'<small>完成訓練後剔選打卡，就會顯示日期。</small></article>'
 
 if(page==2)main.innerHTML='<article><h3>'+people[who]+' · 飲食記錄</h3>'+['早餐','午餐','晚餐'].map((n,i)=>box('eat'+i,n+' 已食')+num('c'+i,'餐費 HK$')).join('')+num('extra','小食 HK$')+ '合計 $'+cost.toFixed(1)+'</article>'
 if(!page)main.innerHTML=overview()+main.innerHTML.replace(/<article><small>[\s\S]*?<\/article>/,'')
-if(page==1)main.innerHTML='<article class=lime><b>'+people[who]+' · '+(who?'力量進階':'基礎訓練')+'</b><small>' +(who?'先做兩組，連續兩次每組都做到 12 下、動作穩定又有餘力，先加最細一格或加一組，唔好同時加。':'先熟習動作，做一組覺得舒服先加第二組。')+' 分店共用，重量分開記錄。</small>'+ (mode!='休息'&&d.value<=today?box('trained','今日訓練完成'):'')+'</article>'+main.innerHTML
+if(page==1)main.innerHTML='<article class=lime><b>'+people[who]+' · '+(who?'力量進階':'基礎訓練')+'</b><small>' +(who?'先做兩組。按上次感受調節，唔好同時加組數同重量。':'先熟習動作，做一組覺得舒服先加第二組。')+' 分店共用，重量分開記錄。</small>'+ (mode!='休息'&&d.value<=today?box('trained','今日訓練完成'):'')+'</article>'+main.innerHTML
+if(page==1)main.innerHTML=prep()+(r.ready=='有痛'||r.ready=='未恢復'?'<article>今日先休息，唔加負重。有痛先停，持續或反覆請搵醫生或物理治療師評估。</article>':main.innerHTML)
 document.querySelector('#profiles').innerHTML=people.map((name,i)=>'<button class="'+(who==i?'on':'')+'" onclick="selectUser('+i+')">'+name+' · '+(i?'訓練':'訓練')+'</button>').join('')
 }
 function selectUser(i){who=i;data=profiles[i];render()}
