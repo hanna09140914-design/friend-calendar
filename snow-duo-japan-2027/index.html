@@ -2,7 +2,7 @@
 <style>
 :root{color-scheme:light;font:16px system-ui,"Noto Sans HK",sans-serif;color:#1e3a3d;background:#edf4f4;--dark:#143d3e;--orange:#f4a74d;--line:#c8dddd}*{box-sizing:border-box}body{margin:0}main,header>div,footer{max-width:1160px;margin:auto;padding:0 24px}header{background:#153b3f;color:#f5fcfa;padding:42px 0 55px}h1{font-size:clamp(2.5rem,8vw,5rem);letter-spacing:-.055em;line-height:1;margin:12px 0 18px}p{line-height:1.65;margin:.5em 0}header p{max-width:660px;color:#d0e5e2}.tag{font-size:.85rem;font-weight:800;letter-spacing:.13em;color:#ffbd70}.jump{display:inline-block;padding:9px 14px;border-radius:999px;background:#ffbc6b;color:#242a26;text-decoration:none;font-weight:800;margin-top:9px}main{margin-top:-28px}.grid{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(245px,1fr);gap:16px}.panel{background:#fcffff;border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 30px #285b5c12;overflow:hidden}.scene{background:#bfdcdf}svg#world{display:block;width:100%;height:auto;background:#bed9e2;outline-offset:-4px;touch-action:manipulation}.bar,.detail,.budget{padding:17px 19px}.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}.bar p{font-size:.88rem}.control{display:flex;gap:5px;align-items:center;flex-wrap:wrap}button{font:inherit;font-weight:750;background:#e8f2ed;color:#224348;border:1px solid #bed5d2;padding:8px 11px;border-radius:10px;cursor:pointer;min-height:42px}button:hover,button:focus-visible{background:#ffd59f}button[aria-pressed=true]{background:#173f42;color:white}.day{width:100%;text-align:left;display:block;margin:5px 0}.detail h2,.budget h2{margin:.25em 0 .45em}.detail .eyebrow,.budget .eyebrow{color:#426968;font-size:.83rem;font-weight:850;letter-spacing:.1em}.detail a,.budget a,footer a{color:#115b61;text-underline-offset:3px}.caption{color:#426265;font-size:.89rem}.visit{color:#426969;font-size:.9rem;font-weight:700}.stay{margin:0 0 12px;padding:8px 10px;background:#e8f2ed;border-radius:9px;font-size:.9rem}.detailslot{min-height:162px}.budget{margin-top:16px;padding:23px}.budgethead{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}.total{background:#e3f1e9;border-radius:18px;padding:12px 16px;min-width:240px}.total strong{display:block;font-size:1.5rem}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;margin:14px 0;text-align:left}th,td{padding:10px;border-bottom:1px solid #dceae8;vertical-align:middle}thead{background:#e8f2ef}input[type=number]{font:inherit;width:6rem;padding:7px;border:1px solid #a9c4c1;border-radius:8px;background:white;color:#173c40}.quote{display:inline-block;font-size:.8rem;background:#e2f1e8;padding:3px 7px;border-radius:6px}.estimate{background:#ffead1}.route-note{background:#f1f6f1;border-radius:12px;padding:12px 15px;margin-top:14px}footer{padding:24px}.spot{cursor:pointer}.spot text{font-size:17px;font-weight:850;paint-order:stroke;stroke:#f3fbfb;stroke-width:4px;stroke-linejoin:round;fill:#173e43}.spot:focus-visible circle,.spot.active circle{stroke:#ffc073;stroke-width:5px}#girls{pointer-events:none}.avatar{filter:drop-shadow(0 3px 1px #24373945)}.avatar.walking .step{animation:bob .27s infinite alternate ease-in-out}@keyframes bob{to{transform:translateY(-3px)}}@media(max-width:760px){main,header>div,footer{padding-left:12px;padding-right:12px}.grid{grid-template-columns:1fr}.detail{display:grid;gap:8px}.days{display:flex;gap:5px;flex-wrap:wrap}.day{width:auto;margin:0}.bar{padding:10px}.bar p{width:100%;margin:0}.budget{padding:14px}th,td{padding:7px}.spot text{font-size:19px}}@media(prefers-reduced-motion:reduce){.avatar.walking .step{animation:none}}
 </style>
-<header><div><div class="tag">2027.01.15–19 ・ 兩個人 ・ 五日四夜</div><h1>雪國雙人行<span style="color:#ffb866">。</span></h1><p>白川鄉合掌屋、高山老街、名古屋城同大須商店街，仲有兩個著住羽絨嘅細細粒旅伴。撳地圖落雪地行一轉，再睇實際點搭車同預幾多錢。</p><a class="jump" href="#budget">睇雙人預算</a></div></header>
+<header><div><div class="tag">2027.01.15–19 ・ 兩個人 ・ 五日四夜</div><h1>雪國雙人行<span style="color:#ffb866">。</span></h1><p>和服體驗、吉力卜力公園、白川鄉、高山同郡上八幡，仲有兩個著住羽絨嘅細細粒旅伴。撳地圖落雪地行一轉，再睇實際點搭車同預幾多錢。</p><a class="jump" href="#budget">睇雙人預算</a></div></header>
 <main><div class="grid"><section class="panel scene" aria-label="立體雪國地圖">
 <svg id="world" aria-label="可操控立體雪地圖" tabindex="0" viewBox="0 0 900 555">
 <defs>
@@ -37,7 +37,7 @@
 <div class="scroll"><table><thead><tr><th>項目</th><th>預留／位</th><th>查價依據</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p class="caption">本行程只安排白川鄉日間參觀，不包含夜間點燈團。1/17 有點燈活動，若已有當日車票，先去展望台；15:45停止進入展望台，16:10關閉。</p><p id="limit" aria-live="polite"></p>
 <div class="control"><button id="reset">還原預算</button><button id="csv">下載預算表 CSV</button></div>
-<div class="route-note"><strong>點解建議先白川鄉、後高山？</strong> 1/17 白川鄉有夜間點燈及日間限制，所以建議 1/16 星期六先睇雪村，1/17 星期日去高山，仲可以順道睇16:30中橋冬季燈飾（不是白川鄉點燈）。如果已買車票，按已訂日期行，唔使為此改票。兩日都在名鐵巴士中心搭車，回程直達名古屋；出發前核實車票及月台。<a href="https://shirakawa-go.gr.jp/en/events/148/" target="_blank" rel="noopener">白川鄉官方點燈注意</a> ／ <a href="https://www.hidatakayama.or.jp/event/detail_2011.html" target="_blank" rel="noopener">高山中橋點燈</a> ／ <a href="https://www.meitetsu-bus.co.jp/rosen/meibc/" target="_blank" rel="noopener">名鐵巴士中心</a>。</div><div class="route-note"><strong>1/18 星期一留喺名古屋慢慢行：</strong> 朝早名古屋城、本丸御殿（天守閣不可入內）；下午大須觀音同有蓋商店街，傍晚有精神先去榮。唔排星期一休館嘅豐田產業技術紀念館，亦唔安排正在維修嘅 Oasis 21 天台。<a href="https://www.nagoyajo.city.nagoya.jp/en/information/" target="_blank" rel="noopener">名古屋城</a> ／ <a href="https://www.nagoya-info.jp/en/course/detail/33/" target="_blank" rel="noopener">名古屋市內路線</a>。</div>
+<div class="route-note"><strong>已確定時間：</strong>1/16 12:00 VASARA 和服租借；1/17 14:00 愛知吉力卜力公園；1/18 08:00 中部電力 MIRAI TOWER 下方集合。其他活動應避開這三個預約。</div><div class="route-note"><strong>未確認：</strong>1/16「千與千尋嗰個城」實際名稱及 VASARA 分店地址；1/17 吉力卜力公園14:00入場票種；1/18 三地一日遊是否已訂團及回程時間。未確認前唔應估算實際轉車時間。</div>
 </section></main><footer>旅程同人物係插畫示意。雪況、車位同營業安排要出發前再核實。</footer>
 <script>
 "use strict";
@@ -54,11 +54,11 @@ const destinations=[
  {id:"light",x:566,y:225,title:"夜間點燈（額外）",dx:-43,dy:-19,desc:"1/17 白川鄉夜間點燈必須另外預訂包含回程交通嘅專用安排；普通日間巴士無法代替回程安排，本行程唔包。",link:"https://shirakawa-go.gr.jp/en/events/148/"}
 ];
 const agenda=[
- ["1/15 五","香港飛名古屋","airport","按實際機票到達中部機場；搭名鐵去名古屋站附近入住，晚餐後休息。四晚都住同一間雙床房。"],
- ["1/16 六","白川鄉雪村一日遊","shira","建議：08:20 名鐵巴士中心 → 11:02 白川鄉；先上展望台、食午餐、行合掌屋同影相，15:05前返巴士站；15:30 → 18:16 名古屋。12/16查價時班次，現時車位未核實。"],
- ["1/17 日","高山老街一日遊","takayama","建議：07:30 名古屋 → 10:20 高山；宮川朝市、三町老街、飛驒牛，16:30 中橋冬季燈飾；18:00 → 20:45 名古屋。12/17查價時班次，現時車位未核實。"],
- ["1/18 一","名古屋市內慢遊","city","09:30 名古屋城、本丸御殿（天守閣不可入內）；午餐後去大須觀音同有蓋商店街，傍晚視乎體力去榮，返同一間酒店。"],
- ["1/19 二","名古屋返香港","airport","退房寄存行李；按實際回程時間喺名古屋站附近食飯買手信，再取行李搭名鐵去中部機場。建議起飛前至少2小時到機場，唔安排遠程景點。"]
+ ["1/15 五","抵達名古屋・入住","airport","香港飛名古屋，入住愛知縣名古屋酒店；四晚同一間。按航班時間安排晚餐。"],
+ ["1/16 六","VASARA 和服・城景拍照","city","12:00 必須到名古屋 VASARA 和服＆浴衣租借；換裝後去你講嘅「千與千尋嗰個城」拍照。城名、VASARA分店地址及和服歸還時間尚待確認。"],
+ ["1/17 日","愛知吉力卜力公園","city","14:00 已預約愛知吉力卜力公園（Ghibli Park）。可提早到愛・地球博紀念公園；之後如有時間再考慮神社。園區大，冬天日落早，唔建議硬塞遠距離神社。"],
+ ["1/18 一","白川鄉・高山・郡上八幡","shira","08:00 必須到中部電力 MIRAI TOWER 下方集合；按你安排嘅白川鄉、高山、郡上八幡一日遊。實際三地次序及回程時間需按團方／交通安排確認。"],
+ ["1/19 二","名古屋返香港","airport","酒店退房；按實際航班時間安排名古屋市區購物、前往中部國際機場。"]
 ];
 const make=(tag,a,p)=>{const o=document.createElementNS(NS,tag);Object.entries(a).forEach(([k,v])=>o.setAttribute(k,v));p.append(o);return o};
 const group=E("spots");
@@ -122,14 +122,14 @@ const flights="https://hk.trip.com/flights/showfarefirst?dcity=hkg&acity=ngo&dda
 const lodging="https://www.expedia.com.hk/Hotel-Search?destination=Nagoya%20Station%2C%20Nagoya%2C%20Japan&startDate=2027-01-15&endDate=2027-01-19&adults=2&rooms=1";
 const train="https://webticket.meitetsu.co.jp/webticket-user/Product/Detail/S20260300019";
 const costs=[
- ["香港來回名古屋",2250,"預算","1/15去、1/19返；暫按每位HK$2,000–2,500中位數預留，並非即時票價。實際含行李、稅費以結帳為準。",flights,"1/15–19 搜航班"],
- ["名古屋四晚雙床房（每人分攤）",800,"預算","每晚兩位HK$400×4，共HK$1,600。按舊三晚房價估算，四晚連住兩張單人床須重新核實。",lodging,"搜尋名古屋4晚"],
- ["中部機場名鐵來回",yen(1960),"官方參考","舊參考¥980 × 2，普通車卡；請以購票頁最新票價為準。",train,"名鐵"],
- ["名古屋 ⇄ 白川鄉直達巴士",yen(9400),"12/16快照","1/16兩位來回曾查得¥18,800；每位¥9,400。現時價錢及車位未核實。",direct,"名鐵白川鄉線"],
- ["名古屋 ⇄ 高山",yen(7200),"12/17快照","1/17兩位來回曾查得¥14,400；每位¥7,200。現時價錢及車位未核實。",nag,"濃飛高速巴士"],
- ["名古屋城入場",yen(1000),"官方票價","官網2026/12/25所列成人¥1,000。","https://www.nagoyajo.city.nagoya.jp/en/information/","票價及開放時間"],
- ["餐飲（五日）",650,"預算","約HK$130/日，不含高價餐廳及額外購物。"],
- ["保險、上網、市內交通及後備",350,"預算","包括白川鄉展望台交通及其他零星支出預留；未包托運、冬裝、購物。"]
+ ["香港來回名古屋",2250,"預算","1/15去、1/19返；實價以HK Express結帳為準。",flights,"搜尋機票"],
+ ["名古屋四晚酒店（每人分攤）",800,"預算","四晚均住愛知縣名古屋；酒店實際房價未提供。",lodging,"搜尋名古屋酒店"],
+ ["中部機場名鐵來回",yen(1960),"參考","舊票價試算，以最新票價為準。",train,"名鐵"],
+ ["1/16 VASARA 和服及城景交通",0,"待填","租借費、髮型、景點門票及交通未提供；填入每位實際成本。"],
+ ["1/17 吉力卜力公園及交通",0,"待填","14:00已預約，門票與交通成本待填。"],
+ ["1/18 白川鄉・高山・郡上八幡",0,"待填","08:00 MIRAI TOWER集合；如已付款，填入每位團費，不要重複計巴士。"],
+ ["餐飲（五日）",650,"預算","五日餐飲預留。"],
+ ["保險、上網、市內交通及後備",350,"預算","未包托運、冬裝及購物。"]
 ];
 const inputs=[];
 function addCell(row,tag,str){const c=document.createElement(tag);c.textContent=str;row.append(c);return c}
@@ -151,7 +151,7 @@ function sum(){
 E("reset").onclick=()=>{inputs.forEach((x,i)=>x.value=costs[i][1]);sum()};
 E("csv").onclick=()=>{
  const nums=values(), total=nums.reduce((a,b)=>a+b,0);
- const rows=[["雪國雙人行","2027/01/15–19","預算更新 2026/12/25；非即時報價"],["項目","每位（HKD）","兩位（HKD）","類型","依據","來源"],...costs.map(([name,,type,note,url],i)=>[name,nums[i],nums[i]*2,type,note,url||""]),["合計",total,total*2]];
+ const rows=[["雪國雙人行","2027/01/15–19","預算更新 2026/12/30；非即時報價"],["項目","每位（HKD）","兩位（HKD）","類型","依據","來源"],...costs.map(([name,,type,note,url],i)=>[name,nums[i],nums[i]*2,type,note,url||""]),["合計",total,total*2]];
  const body=rows.map(r=>r.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(",")).join("\r\n"), url=URL.createObjectURL(new Blob(["\ufeff"+body],{type:"text/csv;charset=utf-8"})), a=document.createElement("a");a.href=url;a.download="雪國雙人行_預算表.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
 };
 sum();
